@@ -52,7 +52,8 @@ if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) {
 
 putenv('GIT_TERMINAL_PROMPT=0');
 
-$command = '"' . GIT_BIN . '" -C "' . REPO_DIR . '" pull --ff-only origin main 2>&1';
+$command = '"' . GIT_BIN . '" -C "' . REPO_DIR . '" fetch origin main 2>&1'
+    . ' && "' . GIT_BIN . '" -C "' . REPO_DIR . '" reset --hard origin/main 2>&1';
 $output = [];
 $exitCode = 0;
 exec($command, $output, $exitCode);
