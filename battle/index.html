@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Rolling Competition</title>
+  <meta name="description" content="Create your Rolling Competition account and get ready for the next battle.">
+  <link rel="canonical" href="https://rollingcompetition.com/battle/">
+  <meta property="og:site_name" content="Rolling Competition">
+  <meta property="og:title" content="Register | Rolling Competition">
+  <meta property="og:description" content="Create your Rolling Competition account and get ready for the next battle.">
+  <meta property="og:url" content="https://rollingcompetition.com/battle/">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="../assets/fonts/luckiest-guy-v25.ttf" as="font" type="font/ttf" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav class="side-menu" aria-label="Site navigation">
+    <details>
+      <summary aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </summary>
+      <div class="side-menu-panel">
+        <a href="../index.html">Home</a>
+        <a href="../top/">Top</a>
+        <a href="../battle/">Battle</a>
+        <a href="../video/">Video</a>
+        <a href="../up/">Upcoming</a>
+        <div class="side-menu-languages" aria-label="Language selector">
+          <a href="#" lang="es" aria-label="Cambiar idioma a espanol"><span class="language-flag language-flag-es" aria-hidden="true"></span> ESP</a>
+          <a href="#" lang="en" aria-label="Switch language to English"><span class="language-flag language-flag-eng" aria-hidden="true"></span> ENG</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+
+  <div class="splash-screen" aria-hidden="true">
+    <span></span>
+  </div>
+  <main class="page auth-page">
+    <span class="top-art" aria-hidden="true"></span>
+    <span class="side-cloud side-cloud-left" aria-hidden="true"></span>
+    <span class="side-cloud side-cloud-right" aria-hidden="true"></span>
+    <span class="cloud" aria-hidden="true"></span>
+    <section class="auth-panel" aria-label="Account access">
+      <div class="auth-card">
+        <section class="register-panel auth-face" aria-labelledby="register-title">
+          <form class="register-form" id="register-form" novalidate>
+            <h1 id="register-title">Register</h1>
+
+            <label>
+              <span>Name</span>
+              <small class="field-error" data-error-for="name"></small>
+              <input id="name" name="name" type="text" autocomplete="name" required minlength="2">
+            </label>
+
+            <label>
+              <span>Email</span>
+              <small class="field-error" data-error-for="email"></small>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </label>
+
+            <label>
+              <span>Password</span>
+              <small class="field-error" data-error-for="password"></small>
+              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+            </label>
+
+            <label>
+              <span>Confirm password</span>
+              <small class="field-error" data-error-for="repeat-password"></small>
+              <input id="repeat-password" name="repeat-password" type="password" autocomplete="new-password" required>
+            </label>
+
+            <label>
+              <span>Age (18+)</span>
+              <small class="field-error" data-error-for="age"></small>
+              <input id="age" name="age" type="checkbox" required>
+            </label>
+
+            <button type="submit">Register</button>
+            <button class="auth-switch register-switch" type="button" data-auth-target="login">Already have an account?</button>
+            <div class="social-login" aria-label="Register with social networks">
+              <span>Register with...</span>
+              <div class="social-icons">
+                <a class="social-icon google" href="#" aria-label="Register with Google">G</a>
+                <a class="social-icon facebook" href="#" aria-label="Register with Facebook">f</a>
+                <a class="social-icon instagram" href="#" aria-label="Register with Instagram"></a>
+              </div>
+            </div>
+            <p class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="login-panel auth-face" aria-labelledby="login-title">
+          <form class="login-form" id="login-form" novalidate>
+            <p class="login-kicker">Already have an account?</p>
+            <h2 id="login-title">Log in</h2>
+
+            <label>
+              <span>Login</span>
+              <small class="field-error" data-error-for="login-username"></small>
+              <input id="login-username" name="login-username" type="text" autocomplete="username" required>
+            </label>
+
+            <label>
+              <span>Password</span>
+              <small class="field-error" data-error-for="login-password"></small>
+              <input id="login-password" name="login-password" type="password" autocomplete="current-password" required>
+            </label>
+
+            <button type="submit">Log in</button>
+            <button class="auth-switch login-switch" type="button" data-auth-target="register">Create account</button>
+            <div class="social-login login-social" aria-label="Log in with social networks">
+              <span>Log in with...</span>
+              <div class="social-icons">
+                <a class="social-icon google" href="#" aria-label="Log in with Google">G</a>
+                <a class="social-icon facebook" href="#" aria-label="Log in with Facebook">f</a>
+                <a class="social-icon instagram" href="#" aria-label="Log in with Instagram"></a>
+              </div>
+            </div>
+            <p class="login-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="../scripts/page-transition.js"></script>
+  <script>
+    const form = document.querySelector("#register-form");
+    const loginForm = document.querySelector("#login-form");
+    const authPanel = document.querySelector(".auth-panel");
+    const authSwitches = document.querySelectorAll("[data-auth-target]");
+    const message = document.querySelector(".form-message");
+    const loginMessage = document.querySelector(".login-message");
+
+    const fields = {
+      name: document.querySelector("#name"),
+      email: document.querySelector("#email"),
+      password: document.querySelector("#password"),
+      repeatPassword: document.querySelector("#repeat-password"),
+      age: document.querySelector("#age"),
+    };
+
+    function setError(fieldName, text) {
+      const error = document.querySelector(`[data-error-for="${fieldName}"]`);
+      if (error) {
+        error.textContent = text;
+      }
+    }
+
+    function validateForm() {
+      let valid = true;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      Object.keys(fields).forEach((key) => {
+        const errorName = key === "repeatPassword" ? "repeat-password" : key;
+        setError(errorName, "");
+      });
+
+      if (fields.name.value.trim().length < 2) {
+        setError("name", "Min. 2 characters.");
+        valid = false;
+      }
+
+      if (!emailPattern.test(fields.email.value.trim())) {
+        setError("email", "Use a valid email.");
+        valid = false;
+      }
+
+      if (fields.password.value.length < 8) {
+        setError("password", "Min. 8 characters.");
+        valid = false;
+      }
+
+      if (fields.repeatPassword.value !== fields.password.value) {
+        setError("repeat-password", "Passwords must match.");
+        valid = false;
+      }
+
+      if (!fields.age.checked) {
+        setError("age", "Confirm 18+.");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    window.addEventListener("load", () => {
+      document.body.classList.add("is-loaded");
+    });
+
+    authSwitches.forEach((switchButton) => {
+      switchButton.addEventListener("click", () => {
+        const showLogin = switchButton.dataset.authTarget === "login";
+        authPanel.classList.toggle("is-login", showLogin);
+        message.textContent = "";
+        loginMessage.textContent = "";
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.textContent = validateForm() ? "Registration ready." : "";
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const login = document.querySelector("#login-username");
+      const password = document.querySelector("#login-password");
+      let valid = true;
+
+      setError("login-username", "");
+      setError("login-password", "");
+
+      if (!login.value.trim()) {
+        setError("login-username", "Enter login.");
+        valid = false;
+      }
+
+      if (!password.value) {
+        setError("login-password", "Enter password.");
+        valid = false;
+      }
+
+      loginMessage.textContent = valid ? "Login ready." : "";
+    });
+  </script>
+</body>
+</html>

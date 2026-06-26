@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Keep the site usable from this folder, including local/XAMPP paths such as
+# /httpdocs/rollingchamp/. Only canonicalize the production host itself.
+DirectoryIndex index.html
+
+RewriteCond %{HTTP_HOST} ^rollingcompetition\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://rollingcompetition.com%{REQUEST_URI} [R=301,L]

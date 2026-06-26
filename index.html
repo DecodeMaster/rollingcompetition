@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battle Registration | Rolling Competition</title>
+  <meta name="description" content="Join the Rolling Competition battle and follow rankings, latest videos, and upcoming rounds.">
+  <link rel="canonical" href="https://rollingcompetition.com/">
+  <meta property="og:site_name" content="Rolling Competition">
+  <meta property="og:title" content="Battle Registration | Rolling Competition">
+  <meta property="og:description" content="Join the Rolling Competition battle and follow rankings, latest videos, and upcoming rounds.">
+  <meta property="og:url" content="https://rollingcompetition.com/">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/fonts/luckiest-guy-v25.ttf" as="font" type="font/ttf" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rolling-championship.theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-bs-theme="rolling-championship" data-wait-for-splash-video>
+  <nav class="side-menu" aria-label="Site navigation">
+    <details>
+      <summary aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </summary>
+      <div class="side-menu-panel">
+        <a href="index.html">Home</a>
+        <a href="top/">Top</a>
+        <a href="battle/">Battle</a>
+        <a href="video/">Video</a>
+        <a href="up/">Upcoming</a>
+        <div class="side-menu-languages" aria-label="Language selector">
+          <a href="#" lang="es" aria-label="Cambiar idioma a espanol"><span class="language-flag language-flag-es" aria-hidden="true"></span> ESP</a>
+          <a href="#" lang="en" aria-label="Switch language to English"><span class="language-flag language-flag-eng" aria-hidden="true"></span> ENG</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+
+  <div class="splash-screen splash-screen-home" aria-hidden="true">
+    <span></span>
+    <video class="splash-video" src="assets/video/rolando%20o%20back.mp4" poster="assets/video/rolando-preview.jpg" autoplay muted playsinline preload="auto">
+      <source src="assets/video/rolando%20o%20back.mp4" type="video/mp4">
+    </video>
+    <div class="splash-progress" aria-hidden="true"></div>
+  </div>
+
+  <main class="page battle-page">
+    <span class="top-art" aria-hidden="true"></span>
+    <span class="side-cloud side-cloud-left" aria-hidden="true"></span>
+    <span class="side-cloud side-cloud-right" aria-hidden="true"></span>
+    <span class="cloud" aria-hidden="true"></span>
+
+    <section class="battle-stage" aria-labelledby="battle-title">
+      <h1 id="battle-title" class="sr-only">Rolling Championship Battle Registration</h1>
+
+      <div class="battle-hero">
+        <p class="battle-join-title">Join now</p>
+      </div>
+
+      <section class="battle-about" aria-labelledby="battle-about-title">
+        <h2 id="battle-about-title">About the contest</h2>
+        <img src="battle/assets/shape about contest clean.png" alt="Contest characters celebrating">
+      </section>
+
+      <section class="battle-prizes" aria-labelledby="battle-prizes-title">
+        <h2 id="battle-prizes-title">Prizes section</h2>
+        <div class="battle-prize-grid">
+          <img class="battle-prize battle-prize-first" src="battle/assets/1st card.png" alt="1st place grand prize">
+          <img class="battle-prize battle-prize-second" src="battle/assets/2st_rollets_kit.png" alt="2nd place roller's kit">
+          <img class="battle-prize battle-prize-third" src="battle/assets/3st runner up.png" alt="3rd place runner-up">
+        </div>
+      </section>
+
+      <section class="battle-registration" aria-labelledby="battle-registration-title">
+        <h2 id="battle-registration-title">Registration section</h2>
+        <form class="battle-registration-form" id="battle-registration-form">
+          <label>
+            <span>Name</span>
+            <input id="battle-name" name="name" type="text" autocomplete="name">
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="battle-email" name="email" type="email" autocomplete="email">
+          </label>
+          <label>
+            <span>Age (18+)</span>
+            <input id="battle-age" name="age" type="number" min="18" inputmode="numeric">
+          </label>
+          <button class="battle-button-title" type="button">Join the battle</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="scripts/page-transition.js"></script>
+  <script>
+    const homeSplashKey = "euroHomeSplashSeen";
+    const finishHomeSplash = () => {
+      if (document.body.classList.contains("is-loaded")) {
+        return;
+      }
+
+      document.documentElement.style.setProperty("--splash-progress", "1");
+      document.body.classList.add("is-loaded");
+      window.sessionStorage.setItem(homeSplashKey, "true");
+    };
+
+    const initHomeSplash = () => {
+      if (window.sessionStorage.getItem(homeSplashKey) === "true") {
+        finishHomeSplash();
+        return;
+      }
+
+      const splashVideo = document.querySelector(".splash-video");
+      let splashProgressFrame = 0;
+      let splashProgressActive = false;
+      const splashFallbackTimer = window.setTimeout(() => {
+        window.cancelAnimationFrame(splashProgressFrame);
+        finishHomeSplash();
+      }, 4200);
+
+      const completeSplash = () => {
+        splashProgressActive = false;
+        window.clearTimeout(splashFallbackTimer);
+        window.cancelAnimationFrame(splashProgressFrame);
+        finishHomeSplash();
+      };
+
+      const updateSplashProgress = () => {
+        splashProgressActive = true;
+
+        if (!splashVideo || !Number.isFinite(splashVideo.duration) || splashVideo.duration <= 0) {
+          splashProgressFrame = window.requestAnimationFrame(updateSplashProgress);
+          return;
+        }
+
+        const progress = Math.min(splashVideo.currentTime / splashVideo.duration, 1);
+        document.documentElement.style.setProperty("--splash-progress", progress.toFixed(4));
+
+        if (!splashVideo.paused && !splashVideo.ended) {
+          splashProgressFrame = window.requestAnimationFrame(updateSplashProgress);
+        } else {
+          splashProgressActive = false;
+        }
+      };
+
+      if (!splashVideo) {
+        completeSplash();
+        return;
+      }
+
+      splashVideo.muted = true;
+      splashVideo.playsInline = true;
+      splashVideo.addEventListener("play", () => {
+        if (!splashProgressActive) {
+          updateSplashProgress();
+        }
+      });
+      splashVideo.addEventListener("loadedmetadata", () => {
+        if (!splashProgressActive) {
+          updateSplashProgress();
+        }
+      }, { once: true });
+      splashVideo.addEventListener("canplaythrough", () => {
+        if (splashVideo.paused) {
+          splashVideo.play().catch(completeSplash);
+        }
+      }, { once: true });
+      splashVideo.addEventListener("ended", completeSplash, { once: true });
+      splashVideo.addEventListener("error", completeSplash, { once: true });
+
+      splashVideo.play().catch(() => {
+        completeSplash();
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initHomeSplash, { once: true });
+    } else {
+      initHomeSplash();
+    }
+
+    document.querySelector("#battle-registration-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+
+    const battlePage = document.querySelector(".battle-page");
+    const spotlightElements = document.querySelectorAll(".battle-about, .battle-prizes, .battle-registration");
+    const spotlightButton = document.querySelector(".battle-button-title");
+    let lastSpotlightScroll = window.scrollY;
+    let spotlightReleaseTimer = 0;
+    let spotlightDirection = 1;
+    let spotlightMomentum = 0;
+    let spotlightStart = performance.now();
+    const spotlightState = Array.from(spotlightElements, (_, index) => ({
+      x: 32 + (index * 13),
+      y: 30,
+      drift: 0,
+      tilt: -8,
+    }));
+    const buttonSpotlight = {
+      x: 26,
+      y: 28,
+    };
+
+    const clampSpotlight = (value, min, max) => Math.min(Math.max(value, min), max);
+    const lerpSpotlight = (current, target, amount) => current + ((target - current) * amount);
+    const mobileSpotlightQuery = window.matchMedia("(max-width: 700px)");
+
+    let lastSpotlightTick = 0;
+
+    const setSpotlightPosition = (timestamp = performance.now()) => {
+      window.requestAnimationFrame(setSpotlightPosition);
+
+      if (document.hidden || !document.body.classList.contains("is-loaded")) {
+        return;
+      }
+
+      const frameGap = mobileSpotlightQuery.matches ? 48 : 32;
+      if (timestamp - lastSpotlightTick < frameGap) {
+        return;
+      }
+
+      lastSpotlightTick = timestamp;
+      const elapsed = (performance.now() - spotlightStart) / 1000;
+      const viewportFocus = window.innerHeight * 0.52;
+      const directionShift = spotlightDirection * spotlightMomentum;
+
+      spotlightElements.forEach((element, index) => {
+        const rect = element.getBoundingClientRect();
+        const inViewY = clampSpotlight(((viewportFocus - rect.top) / rect.height) * 100, 18, 82);
+        const sweepA = Math.sin((elapsed * 0.44) + (index * 1.65));
+        const sweepB = Math.sin((elapsed * 0.28) + (index * 2.1) + 1.2);
+        const baseX = 50 + (sweepA * 30) - ((index - 1) * 4);
+        const baseY = 29 + (sweepB * 9);
+        const targetX = clampSpotlight(baseX + directionShift, 18, 82);
+        const targetY = clampSpotlight((baseY * 0.72) + (inViewY * 0.28), 18, 78);
+        const targetDrift = directionShift * 0.35;
+        const targetTilt = clampSpotlight((targetX - 50) * 0.42, -18, 18);
+        const state = spotlightState[index];
+
+        state.x = lerpSpotlight(state.x, targetX, 0.045);
+        state.y = lerpSpotlight(state.y, targetY, 0.04);
+        state.drift = lerpSpotlight(state.drift, targetDrift, 0.05);
+        state.tilt = lerpSpotlight(state.tilt, targetTilt, 0.045);
+
+        element.style.setProperty("--spot-x", `${state.x.toFixed(2)}%`);
+        element.style.setProperty("--spot-y", `${state.y.toFixed(2)}%`);
+        element.style.setProperty("--spot-drift", `${state.drift.toFixed(2)}px`);
+        element.style.setProperty("--spot-tilt", `${state.tilt.toFixed(2)}deg`);
+      });
+
+      if (spotlightButton) {
+        const buttonTargetX = clampSpotlight(50 + (Math.sin((elapsed * 0.5) + 0.8) * 28) + directionShift, 18, 82);
+        const buttonTargetY = clampSpotlight(26 + (Math.sin((elapsed * 0.35) + 2.2) * 8), 16, 36);
+
+        buttonSpotlight.x = lerpSpotlight(buttonSpotlight.x, buttonTargetX, 0.05);
+        buttonSpotlight.y = lerpSpotlight(buttonSpotlight.y, buttonTargetY, 0.045);
+
+        spotlightButton.style.setProperty("--button-spot-x", `${buttonSpotlight.x.toFixed(2)}%`);
+        spotlightButton.style.setProperty("--button-spot-y", `${buttonSpotlight.y.toFixed(2)}%`);
+      }
+
+      spotlightMomentum *= 0.965;
+      if (spotlightMomentum < 0.02) {
+        spotlightMomentum = 0;
+      }
+
+    };
+
+    const guideSpotlightsWithScroll = () => {
+      const currentScroll = window.scrollY;
+      const scrollDelta = currentScroll - lastSpotlightScroll;
+
+      battlePage.classList.add("is-scroll-spotlight");
+      spotlightDirection = scrollDelta >= 0 ? 1 : -1;
+      spotlightMomentum = clampSpotlight(spotlightMomentum + Math.abs(scrollDelta) * 0.08, 0, 18);
+
+      window.clearTimeout(spotlightReleaseTimer);
+      spotlightReleaseTimer = window.setTimeout(() => {
+        battlePage.classList.remove("is-scroll-spotlight");
+      }, 1200);
+
+      lastSpotlightScroll = currentScroll;
+    };
+
+    window.requestAnimationFrame(setSpotlightPosition);
+    window.addEventListener("scroll", guideSpotlightsWithScroll, { passive: true });
+    window.setTimeout(() => {
+      battlePage.classList.add("is-top-spotlights-settled");
+    }, 8600);
+  </script>
+</body>
+</html>
